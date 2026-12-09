@@ -693,7 +693,7 @@ export default function App() {
         <section id="skills" className="space-y-6">
           <RevealOnScroll>
             <h2 className="text-2xl font-bold text-white">Tech Stack & Skills</h2>
-            <p className="text-sm text-zinc-400">Tools dan bahasa pemrograman yang kupakai ngerjain proyek.</p>
+            <p className="text-sm text-zinc-400">Tools dan bahasa pemrograman yang saya gunakan untuk mengerjakan proyek.</p>
           </RevealOnScroll>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -746,7 +746,7 @@ export default function App() {
         <section id="journey" className="space-y-6">
           <RevealOnScroll>
             <h2 className="text-2xl font-bold text-white">Education & Organizations</h2>
-            <p className="text-sm text-zinc-400">Riwayat pendidikan dan komunitas teknologi yang kuikuti saat ini.</p>
+            <p className="text-sm text-zinc-400">Riwayat pendidikan dan komunitas teknologi yang saya ikuti saat ini.</p>
           </RevealOnScroll>
 
           <div className="grid gap-6 md:grid-cols-2">
