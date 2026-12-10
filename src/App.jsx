@@ -1,991 +1,827 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
   Code2,
   Terminal,
-  Layout,
-  ArrowUpRight,
-  Mail,
-  FolderGit2,
-  X,
-  Cpu,
-  Globe,
+  Palette,
+  Wrench,
   GraduationCap,
   Users,
-  RotateCw,
-  Check,
+  Sparkles,
+  MapPin,
   Copy,
-  Languages
+  Check,
+  Camera,
 } from 'lucide-react';
 
-function GithubIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-      />
-    </svg>
-  );
-}
+// ==========================================
+// 1. DATA PORTOFOLIO (BISA DIEDIT DI SINI)
+// ==========================================
+const ROLES = [
+  'Informatics Student',
+  'AI & Data Learner',
+  'UI/UX Enthusiast',
+  'Python Programmer',
+];
 
-function LinkedinIcon({ className = 'h-4 w-4' }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-    </svg>
-  );
-}
+const SKILLS = [
+  {
+    title: 'Frontend Web',
+    icon: Code2,
+    items: ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'React'],
+    desc: 'Membangun tampilan web responsif dan interaktif.',
+  },
+  {
+    title: 'Programming',
+    icon: Terminal,
+    items: ['Python', 'C++', 'CLI App', 'Problem Solving'],
+    desc: 'Logika pemrograman, struktur data, dan aplikasi berbasis terminal.',
+  },
+  {
+    title: 'UI/UX Design',
+    icon: Palette,
+    items: ['Figma', 'Wireframing', 'Mobile Prototyping'],
+    desc: 'Merancang alur pengguna dan prototipe antarmuka aplikasi.',
+  },
+  {
+    title: 'Tools & System',
+    icon: Wrench,
+    items: ['VS Code', 'Git & GitHub', 'Ubuntu Linux', 'Vercel'],
+    desc: 'Version control, lingkungan kerja Linux, dan deployment web.',
+  },
+];
 
-/* Latar Belakang Aurora Merah Gelap, Partikel & Meteor */
-function AnimatedBackground() {
+const LANGUAGES = [
+  { name: 'Bahasa Indonesia', level: 'Native / Fasih', percent: 100 },
+  { name: 'Bahasa Inggris', level: 'Intermediate', percent: 75 },
+];
+
+const EDUCATION = [
+  {
+    school: 'Politeknik Negeri Indramayu (Polindra)',
+    major: 'D3 Teknik Informatika • Kelas TI-1A',
+    period: '2026 — Sekarang',
+    detail: 'Fokus pada dasar pemrograman, algoritma, pengembangan web, dan rekayasa perangkat lunak.',
+  },
+  {
+    school: 'SMAN 3 Subang',
+    major: 'Pendidikan Menengah Atas',
+    period: 'Lulus 2026',
+    detail: 'Aktif mengembangkan minat di bidang teknologi, literasi bahasa Inggris, dan desain digital.',
+  },
+];
+
+const ORGANIZATIONS = [
+  {
+    name: 'Google Developer Groups (GDGoC & GDG Bogor)',
+    role: 'Community Member & Study Jam Participant',
+    period: '2026 — Sekarang',
+    detail: 'Mengikuti sesi belajar teknologi, cloud, dan pengembangan AI bersama komunitas developer.',
+  },
+  {
+    name: 'Dicoding IDCamp & Google Skills Arcade',
+    role: 'AI & Python Learning Path',
+    period: '2026 — Sekarang',
+    detail: 'Menyelesaikan modul pemrograman Python, dasar Artificial Intelligence, dan studi kasus praktis.',
+  },
+];
+
+const PROJECTS = [
+  {
+    title: 'aplikasi-tiket-bus-antarkota',
+    category: 'Python',
+    badge: 'Python • CLI App',
+    description:
+      'Aplikasi pemesanan tiket bus antarkota berbasis terminal dengan fitur cek jadwal, pemilihan kursi, validasi data, serta penyimpanan file otomatis.',
+    tech: ['Python', 'File I/O', 'CLI'],
+    github: 'https://github.com/alisya-putri/aplikasi-tiket-bus-antarkota',
+  },
+  {
+    title: 'uiux-kantin-kampus',
+    category: 'UI/UX',
+    badge: 'Figma • Mobile Prototype',
+    description:
+      'Desain prototipe aplikasi mobile "Kantin Kampus Polindra" untuk memudahkan mahasiswa memesan makanan dan minuman tanpa antre lama.',
+    tech: ['Figma', 'UI/UX', 'Prototyping'],
+    github: 'https://github.com/alisya-putri/uiux-kantin-kampus',
+  },
+  {
+    title: 'hand-gesture-trend-blur',
+    category: 'Python',
+    badge: 'Computer Vision • Python',
+    description:
+      'Aplikasi pengenalan gestur tangan real-time melalui webcam menggunakan OpenCV dan MediaPipe dengan efek visual interaktif.',
+    tech: ['Python', 'OpenCV', 'MediaPipe'],
+    github: 'https://github.com/alisya-putri/hand-gesture-trend-blur',
+  },
+  {
+    title: 'pemesanan-denah-kursi',
+    category: 'Python',
+    badge: 'Python • CLI App',
+    description:
+      'Simulasi sistem reservasi dan visualisasi denah kursi secara interaktif di terminal menggunakan struktur data matriks.',
+    tech: ['Python', 'Algoritma', 'CLI'],
+    github: 'https://github.com/alisya-putri/pemesanan-denah-kursi',
+  },
+  {
+    title: 'penghitung-BMI',
+    category: 'Python',
+    badge: 'Python • Terminal App',
+    description:
+      'Program kalkulator Indeks Massa Tubuh (BMI) berbasis terminal untuk menghitung kategori kesehatan berdasarkan tinggi dan berat badan.',
+    tech: ['Python', 'Logic'],
+    github: 'https://github.com/alisya-putri/penghitung-BMI',
+  },
+  {
+    title: 'web-portofolio',
+    category: 'Web',
+    badge: 'Frontend • React & Tailwind',
+    description:
+      'Website portofolio personal interaktif bergaya Dark Rose dengan latar gelombang partikel, kartu ID 3D, dan filter proyek.',
+    tech: ['React', 'Tailwind CSS', 'Vite'],
+    github: 'https://github.com/alisya-putri/web-portofolio',
+  },
+];
+
+// ==========================================
+// 2. LATAR GELOMBANG PARTIKEL DARK ROSE
+// ==========================================
+function ParticleWaveBackground() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let animationId;
 
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    let animationFrameId;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     };
-    resize();
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', handleResize);
 
-    const mouse = { x: -9999, y: -9999 };
-    const handleMouseMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-    window.addEventListener('mousemove', handleMouseMove);
+    // Palet warna gelap rose
+    const rosePalette = [
+      { r: 159, g: 18, b: 57 },   // #9f1239 - deep rose
+      { r: 225, g: 29, b: 72 },   // #e11d48 - rose utama
+      { r: 244, g: 63, b: 94 },   // #f43f5e - vibrant rose
+      { r: 251, g: 113, b: 133 }, // #fb7185 - bright rose
+      { r: 253, g: 164, b: 175 }, // #fda4af - soft rose highlight
+    ];
 
-    const particleCount = Math.min(48, Math.floor(window.innerWidth / 28));
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      radius: Math.random() * 1.6 + 0.6
-    }));
+    const particleCount = 1100;
+    const particles = Array.from({ length: particleCount }, () => {
+      const spreadRaw = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
+      const color = rosePalette[Math.floor(Math.random() * rosePalette.length)];
 
-    const createMeteor = (initial = false) => ({
-      x: Math.random() * (canvas.width * 1.3),
-      y: initial ? Math.random() * canvas.height : -40 - Math.random() * 180,
-      length: Math.random() * 110 + 75,
-      speed: Math.random() * 4.5 + 4,
-      opacity: Math.random() * 0.55 + 0.25,
-      width: Math.random() * 1.4 + 0.8
+      return {
+        u: Math.random(),
+        v: spreadRaw * 2,
+        speed: 0.00045 + Math.random() * 0.00055,
+        size: 0.7 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        twistFactor: 0.6 + Math.random() * 0.8,
+        color,
+        baseAlpha: 0.25 + Math.random() * 0.65,
+      };
     });
 
-    const meteors = Array.from({ length: 7 }, () => createMeteor(true));
+    let time = 0;
 
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const render = () => {
+      time += 0.012;
+
+      ctx.fillStyle = '#090306';
+      ctx.fillRect(0, 0, width, height);
+
+      // Cahaya ambient rose halus di belakang gelombang
+      const ambientGlow = ctx.createRadialGradient(
+        width * 0.72,
+        height * 0.68,
+        20,
+        width * 0.72,
+        height * 0.68,
+        width * 0.55
+      );
+      ambientGlow.addColorStop(0, 'rgba(225, 29, 72, 0.11)');
+      ambientGlow.addColorStop(0.5, 'rgba(136, 19, 55, 0.05)');
+      ambientGlow.addColorStop(1, 'rgba(9, 3, 6, 0)');
+      ctx.fillStyle = ambientGlow;
+      ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
 
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        // Gerak maju terus dari kiri ke kanan
+        p.u += p.speed;
+        if (p.u > 1.05) {
+          p.u = -0.05;
+        }
+
+        const x = p.u * width;
+
+        // Kurva gelombang menyapu dari kiri bawah ke kanan tengah
+        const baseCurveY =
+          height * (0.86 - Math.pow(Math.max(0, p.u), 1.35) * 0.36) +
+          Math.sin(p.u * Math.PI * 2.2 - time * 0.8) * 28;
+
+        const ribbonThickness = 48 + p.u * 75;
+        const waveOffset =
+          p.v * ribbonThickness * Math.cos(p.u * 4.5 - time * p.twistFactor + p.phase * 0.25) +
+          Math.sin(p.u * 6 + time + p.phase) * 14 * Math.abs(p.v);
+
+        const y = baseCurveY + waveOffset;
+
+        const coreFocus = Math.max(0, 1 - Math.abs(p.v) * 1.15);
+        const twinkle = 0.75 + 0.25 * Math.sin(time * 2.5 + p.phase);
+        const alpha = p.baseAlpha * (0.35 + coreFocus * 0.85) * twinkle;
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(244, 63, 94, 0.45)';
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${alpha.toFixed(3)})`;
         ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
-          const dist = Math.hypot(dx, dy);
-
-          if (dist < 125) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(190, 18, 60, ${(1 - dist / 125) * 0.18})`;
-            ctx.lineWidth = 0.7;
-            ctx.stroke();
-          }
-        }
-
-        const mdx = p.x - mouse.x;
-        const mdy = p.y - mouse.y;
-        const mdist = Math.hypot(mdx, mdy);
-        if (mdist < 160) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(251, 113, 133, ${(1 - mdist / 160) * 0.35})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
       }
 
-      for (let i = 0; i < meteors.length; i++) {
-        const m = meteors[i];
-        m.x -= m.speed;
-        m.y += m.speed * 0.72;
-
-        const tailX = m.x + m.length;
-        const tailY = m.y - m.length * 0.72;
-
-        const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(255, 228, 230, ${m.opacity})`);
-        grad.addColorStop(0.25, `rgba(244, 63, 94, ${m.opacity * 0.75})`);
-        grad.addColorStop(1, 'rgba(136, 19, 55, 0)');
-
-        ctx.beginPath();
-        ctx.moveTo(m.x, m.y);
-        ctx.lineTo(tailX, tailY);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = m.width;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.width + 0.6, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 241, 242, ${m.opacity})`;
-        ctx.fill();
-
-        if (m.x < -150 || m.y > canvas.height + 150) {
-          meteors[i] = createMeteor(false);
-        }
-      }
-
-      animationId = requestAnimationFrame(draw);
+      animationFrameId = requestAnimationFrame(render);
     };
 
-    draw();
+    render();
 
     return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('mousemove', handleMouseMove);
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', handleResize);
     };
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-gradient-to-br from-[#090406] via-[#14060b] to-[#080305]">
-      <div className="animate-drift-one absolute -top-32 left-1/4 h-[26rem] w-[26rem] rounded-full bg-red-900/25 blur-[135px]" />
-      <div className="animate-drift-two absolute top-1/2 -right-24 h-[24rem] w-[24rem] rounded-full bg-rose-800/20 blur-[130px]" />
-      <div className="animate-drift-one absolute -bottom-32 left-10 h-80 w-80 rounded-full bg-red-950/45 blur-[120px]" />
-      <canvas ref={canvasRef} className="h-full w-full" />
-    </div>
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+    />
   );
 }
 
-/* Kartu dengan Cahaya Merah Halus Mengikuti Kursor */
-function SpotlightCard({ children, className = '', onClick }) {
-  const cardRef = useRef(null);
-  const [spot, setSpot] = useState({ x: 0, y: 0, opacity: 0 });
-
-  const handleMove = (e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    setSpot({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      opacity: 1
-    });
-  };
-
-  const handleLeave = () => {
-    setSpot((prev) => ({ ...prev, opacity: 0 }));
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      onClick={onClick}
-      className={`relative overflow-hidden ${className}`}
-    >
-      <div
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300"
-        style={{
-          opacity: spot.opacity,
-          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, rgba(225, 29, 72, 0.22), transparent 75%)`
-        }}
-      />
-      <div className="relative z-10 h-full">{children}</div>
-    </div>
-  );
-}
-
-/* Animasi Muncul Pelan Saat Di-Scroll */
-function RevealOnScroll({ children, delay = 0, className = '' }) {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.12 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-1000 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-[0.98]'
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-const GITHUB_PROFILE = 'https://github.com/alisya-putri';
-const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/alisya-putri-05b70b319';
-const EMAIL_ADDRESS = 'alisyaputrihaquent@gmail.com';
-
-const ROLES = [
-  'Informatics Student',
-  'AI & Data Learner',
-  'UI/UX Enthusiast',
-  'Python Programmer'
-];
-
-const LANGUAGES = [
-  { name: 'Bahasa Indonesia', level: 100 },
-  { name: 'Bahasa Inggris', level: 75 }
-];
-
-const EDUCATION = [
-  {
-    institution: 'Politeknik Negeri Indramayu',
-    program: 'D3 Teknik Informatika',
-    period: '2026 – Sekarang',
-    detail: 'Belajar pemrograman terstruktur, pengembangan web, basis data, dan rekayasa perangkat lunak.'
-  },
-  {
-    institution: 'SMA Negeri 3 Subang',
-    program: 'Jurusan IPS',
-    period: 'Lulus 2026',
-    detail: 'Mulai mendalami ketertarikan di bidang teknologi digital, desain visual, dan proyek coding mandiri.'
-  }
-];
-
-const ORGANIZATIONS = [
-  {
-    name: 'Google Developer Groups on Campus IPB',
-    role: 'Member',
-    period: '2026 – Sekarang',
-    detail: 'Ikut serta dalam sesi Study Jam dan workshop pengembangan teknologi bareng komunitas developer mahasiswa.'
-  },
-  {
-    name: 'Google Developer Group Bogor',
-    role: 'Community Member',
-    period: '2026 – Sekarang',
-    detail: 'Mengikuti tech workshop dan learning jam seputar ekosistem pengembangan aplikasi modern.'
-  }
-];
-
-const PROJECTS = [
-  {
-    id: 1,
-    title: 'Aplikasi Manajemen Tiket Bus CLI',
-    category: 'Python • CLI App',
-    filterTag: 'Python',
-    year: '2026',
-    description:
-      'Program berbasis terminal modular buat kelola data tiket bus antarkota, mulai dari tambah, cari, ubah, hapus tiket, laporan transaksi, sampai denah kursi penumpang.',
-    tech: ['Python', 'File Handling', 'Modular'],
-    github: 'https://github.com/alisya-putri/aplikasi-tiket-bus-antarkota'
-  },
-  {
-    id: 2,
-    title: 'Desain UI/UX Aplikasi Kantin Kampus',
-    category: 'Figma • Mobile Prototype',
-    filterTag: 'UI/UX',
-    year: '2026',
-    description:
-      'Prototipe aplikasi pemesanan makanan kantin kampus Polindra buat ngurangin antrean jam istirahat lewat alur pemesanan dan pembayaran digital.',
-    tech: ['Figma', 'Wireframing', 'Prototype'],
-    github: 'https://github.com/alisya-putri/uiux-kantin-kampus'
-  },
-  {
-    id: 3,
-    title: 'Deteksi Gestur Tangan Real-Time',
-    category: 'Computer Vision • Python',
-    filterTag: 'Python',
-    year: '2026',
-    description:
-      'Program pengenalan gerakan tangan secara langsung lewat webcam pakai Python, OpenCV, dan MediaPipe.',
-    tech: ['Python', 'OpenCV', 'MediaPipe'],
-    github: 'https://github.com/alisya-putri/hand-gesture-trend-blur'
-  },
-  {
-    id: 4,
-    title: 'Simulasi Pemesanan Denah Kursi',
-    category: 'Python • CLI App',
-    filterTag: 'Python',
-    year: '2026',
-    description:
-      'Program berbasis terminal buat milih dan ngatur ketersediaan kursi secara interaktif dengan tampilan denah baris dan kolom.',
-    tech: ['Python', 'Logic & Array', 'CLI'],
-    github: 'https://github.com/alisya-putri/pemesanan-denah-kursi'
-  },
-  {
-    id: 5,
-    title: 'Kalkulator Penghitung BMI',
-    category: 'Python • Terminal App',
-    filterTag: 'Python',
-    year: '2026',
-    description:
-      'Aplikasi terminal buat ngitung indeks massa tubuh berdasarkan tinggi dan berat badan lengkap sama kategori status berat badannya.',
-    tech: ['Python', 'Conditional Logic', 'CLI'],
-    github: 'https://github.com/alisya-putri/penghitung-BMI'
-  },
-  {
-    id: 6,
-    title: 'Personal Developer Portfolio',
-    category: 'Frontend • React & Tailwind',
-    filterTag: 'Web',
-    year: '2026',
-    description:
-      'Website portofolio interaktif yang dibangun dari nol pakai React dan Tailwind CSS buat nampilin proyek, riwayat pendidikan, sama aktivitas komunitas.',
-    tech: ['React', 'Tailwind CSS', 'Interactive UI'],
-    github: 'https://github.com/alisya-putri/web-portofolio'
-  }
-];
-
-const SKILLS = [
-  {
-    icon: Globe,
-    title: 'Frontend Web',
-    desc: 'HTML, CSS, Tailwind CSS, JavaScript, React'
-  },
-  {
-    icon: Terminal,
-    title: 'Programming',
-    desc: 'Python, C++, Problem Solving & CLI Apps'
-  },
-  {
-    icon: Layout,
-    title: 'UI/UX Design',
-    desc: 'Figma Wireframing, Prototyping, Responsive Grid'
-  },
-  {
-    icon: Cpu,
-    title: 'Tools & System',
-    desc: 'VS Code, Git & GitHub, Linux Ubuntu'
-  }
-];
-
-const FILTER_TABS = ['Semua', 'Python', 'UI/UX', 'Web'];
-
-export default function App() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [activeFilter, setActiveFilter] = useState('Semua');
+// ==========================================
+// 3. KARTU ID INTERAKTIF (TANPA TALI)
+// ==========================================
+function InteractiveIdCard() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [isCardFlipped, setIsCardFlipped] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [validPhotos, setValidPhotos] = useState([]);
-  const [photoIdx, setPhotoIdx] = useState(0);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [availablePhotos, setAvailablePhotos] = useState([]);
+  const [photoIndex, setPhotoIndex] = useState(0);
 
-  // Deteksi otomatis 1 sampai 3 foto di folder public
+  // Otomatis deteksi foto di folder public (foto.jpg, foto1.jpg, foto2.jpg, foto3.jpg)
   useEffect(() => {
-    const candidates = ['/foto.jpg', '/foto1.jpg', '/foto2.jpg', '/foto3.jpg'];
-    candidates.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-      img.onload = () => {
-        setValidPhotos((prev) => (prev.includes(src) ? prev : [...prev, src]));
-      };
+    const candidates = ['/foto1.jpg', '/foto2.jpg', '/foto3.jpg', '/foto.jpg'];
+    Promise.all(
+      candidates.map(
+        (src) =>
+          new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(src);
+            img.onerror = () => resolve(null);
+            img.src = src;
+          })
+      )
+    ).then((results) => {
+      const valid = results.filter(Boolean);
+      setAvailablePhotos(valid);
     });
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        setScrollProgress((window.scrollY / totalScroll) * 100);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const currentRole = ROLES[roleIndex];
-    const speed = isDeleting ? 45 : 90;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting && displayText.length < currentRole.length) {
-        setDisplayText(currentRole.slice(0, displayText.length + 1));
-      } else if (!isDeleting && displayText.length === currentRole.length) {
-        setTimeout(() => setIsDeleting(true), 1400);
-      } else if (isDeleting && displayText.length > 0) {
-        setDisplayText(currentRole.slice(0, displayText.length - 1));
-      } else {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % ROLES.length);
-      }
-    }, speed);
-
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, roleIndex]);
-
-  const handleCardMove = (e) => {
+  const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -y * 16, y: x * 16 });
+    setTilt({ x: -y * 14, y: x * 14 });
   };
 
-  const resetCardMove = () => setTilt({ x: 0, y: 0 });
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(EMAIL_ADDRESS);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2200);
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0 });
   };
 
-  const filteredProjects =
-    activeFilter === 'Semua'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.filterTag === activeFilter);
-
-  const currentPhoto = validPhotos.length > 0 ? validPhotos[photoIdx % validPhotos.length] : null;
+  const nextPhoto = () => {
+    if (availablePhotos.length > 1) {
+      setPhotoIndex((prev) => (prev + 1) % availablePhotos.length);
+    }
+  };
 
   return (
-    <div className="relative min-h-screen bg-[#090406] text-zinc-100 selection:bg-rose-600/35 selection:text-rose-200 font-sans">
-      <style>{`
-        @keyframes driftOne {
-          0%, 100% { transform: translate(0px, 0px) scale(1); }
-          50% { transform: translate(45px, 30px) scale(1.12); }
-        }
-        @keyframes driftTwo {
-          0%, 100% { transform: translate(0px, 0px) scale(1); }
-          50% { transform: translate(-40px, -25px) scale(1.15); }
-        }
-        @keyframes gradientFlow {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        @keyframes floatCard {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-8px); }
-        }
-        .animate-drift-one {
-          animation: driftOne 14s ease-in-out infinite;
-        }
-        .animate-drift-two {
-          animation: driftTwo 18s ease-in-out infinite;
-        }
-        .animate-gradient-text {
-          background-size: 200% auto;
-          animation: gradientFlow 5s ease infinite;
-        }
-        .animate-float-card {
-          animation: floatCard 4.5s ease-in-out infinite;
-        }
-      `}</style>
+    <div
+      className="flex justify-center lg:justify-end"
+      style={{ perspective: '1000px' }}
+    >
+      <div
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.5s ease' : 'transform 0.08s ease-out',
+        }}
+        className="relative w-full max-w-[310px] rounded-3xl border border-rose-500/30 bg-gradient-to-b from-[#1c0911]/95 via-[#12050a]/95 to-[#0b0306]/95 p-4 shadow-[0_0_50px_-12px_rgba(225,29,72,0.45)] backdrop-blur-md"
+      >
+        {/* Header Kartu ID */}
+        <div className="mb-3 flex items-center justify-between">
+          <span className="rounded-full border border-rose-500/30 bg-rose-500/15 px-3 py-1 text-[11px] font-semibold tracking-wider text-rose-300">
+            TI - 1A
+          </span>
+          <span className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+            Active Student
+          </span>
+        </div>
 
-      {/* Garis Progres Scroll di Paling Atas */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-[2.5px] bg-white/5">
-        <div
-          className="h-full bg-gradient-to-r from-red-900 via-rose-500 to-amber-300 transition-all duration-150"
-          style={{ width: `${scrollProgress}%` }}
-        />
+        {/* Bingkai Foto Portrait Proporsional */}
+        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-rose-500/20 bg-gradient-to-br from-[#290b16] to-[#110408]">
+          {availablePhotos.length > 0 ? (
+            <>
+              <img
+                src={availablePhotos[photoIndex]}
+                alt="Alisya Putri"
+                className="h-full w-full object-cover object-top"
+              />
+              {availablePhotos.length > 1 && (
+                <button
+                  type="button"
+                  onClick={nextPhoto}
+                  className="absolute bottom-2.5 right-2.5 flex items-center gap-1 rounded-full border border-white/15 bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm transition hover:bg-rose-600"
+                >
+                  <Camera className="h-3 w-3" />
+                  Foto {photoIndex + 1}/{availablePhotos.length}
+                </button>
+              )}
+            </>
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
+              <div className="mb-3 flex h-20 w-20 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/15 text-3xl font-extrabold tracking-tight text-rose-300">
+                AP
+              </div>
+              <p className="text-xs font-medium tracking-widest uppercase text-rose-300/80">
+                Informatics • 2026
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Identitas Bawah Kartu ID */}
+        <div className="mt-4 space-y-1 text-center">
+          <h3 className="text-lg font-bold tracking-tight text-white">
+            Alisya Putri
+          </h3>
+          <p className="text-xs font-medium text-rose-300/90">
+            D3 Teknik Informatika
+          </p>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between border-t border-rose-500/15 pt-3 text-[11px] font-medium text-zinc-400">
+          <span>POLINDRA</span>
+          <span className="text-rose-400">2026</span>
+        </div>
       </div>
+    </div>
+  );
+}
 
-      <AnimatedBackground />
+// ==========================================
+// 4. HALAMAN UTAMA APLIKASI
+// ==========================================
+export default function App() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedRole, setDisplayedRole] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [copied, setCopied] = useState(false);
 
-      {/* Navbar Bersih Tanpa Teks Logo */}
-      <header className="fixed top-5 left-1/2 z-40 w-fit max-w-[94%] -translate-x-1/2">
-        <nav className="flex items-center justify-center gap-3 sm:gap-6 rounded-full border border-rose-500/20 bg-[#14070b]/80 px-4 sm:px-6 py-2.5 backdrop-blur-md shadow-[0_8px_30px_rgba(136,19,55,0.25)]">
-          <div className="flex items-center gap-3 sm:gap-6 text-[11px] sm:text-xs font-medium text-zinc-300">
-            <a href="#about" className="hover:text-rose-300 transition">About</a>
-            <a href="#skills" className="hover:text-rose-300 transition">Skills</a>
-            <a href="#journey" className="hover:text-rose-300 transition">Journey</a>
-            <a href="#projects" className="hover:text-rose-300 transition">Projects</a>
+  // Efek mengetik (Typewriter) untuk role
+  useEffect(() => {
+    const currentRole = ROLES[roleIndex];
+    const typingSpeed = isDeleting ? 45 : 85;
+
+    const timer = setTimeout(() => {
+      if (!isDeleting && displayedRole.length < currentRole.length) {
+        setDisplayedRole(currentRole.slice(0, displayedRole.length + 1));
+      } else if (!isDeleting && displayedRole.length === currentRole.length) {
+        setTimeout(() => setIsDeleting(true), 1400);
+      } else if (isDeleting && displayedRole.length > 0) {
+        setDisplayedRole(currentRole.slice(0, displayedRole.length - 1));
+      } else if (isDeleting && displayedRole.length === 0) {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timer);
+  }, [displayedRole, isDeleting, roleIndex]);
+
+  const filteredProjects =
+    activeFilter === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === activeFilter);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('alisyaputrihaquent@gmail.com');
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="relative min-h-screen overflow-x-hidden bg-[#090306] text-zinc-100 selection:bg-rose-500 selection:text-white">
+      {/* Background Gelombang Partikel Dark Rose */}
+      <ParticleWaveBackground />
+
+      {/* Konten Utama di Atas Background */}
+      <div className="relative z-10">
+        {/* NAVBAR */}
+        <header className="sticky top-0 z-30 border-b border-rose-500/10 bg-[#090306]/75 backdrop-blur-md">
+          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+            <a
+              href="#about"
+              className="text-base font-bold tracking-tight text-white"
+            >
+              Alisya<span className="text-rose-500">.</span>
+            </a>
+
+            <nav className="hidden items-center gap-7 text-sm text-zinc-300 sm:flex">
+              <a href="#about" className="transition hover:text-rose-400">
+                About
+              </a>
+              <a href="#skills" className="transition hover:text-rose-400">
+                Skills
+              </a>
+              <a href="#journey" className="transition hover:text-rose-400">
+                Journey
+              </a>
+              <a href="#projects" className="transition hover:text-rose-400">
+                Projects
+              </a>
+            </nav>
+
+            <a
+              href="#contact"
+              className="rounded-full bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500"
+            >
+              Contact
+            </a>
           </div>
-          <a
-            href="#contact"
-            className="rounded-full bg-gradient-to-r from-red-800 to-rose-600 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-[0_0_15px_rgba(225,29,72,0.4)] hover:from-red-700 hover:to-rose-500 transition"
+        </header>
+
+        {/* MAIN CONTAINER */}
+        <main className="mx-auto max-w-5xl space-y-24 px-6 py-14 sm:py-20">
+          {/* HERO SECTION */}
+          <section
+            id="about"
+            className="grid items-center gap-12 lg:grid-cols-12"
           >
-            Contact
-          </a>
-        </nav>
-      </header>
-
-      <main className="relative z-10 mx-auto max-w-5xl px-5 pt-32 pb-20 space-y-24">
-        {/* Hero */}
-        <section id="about" className="grid gap-10 md:grid-cols-12 items-center">
-          <div className="md:col-span-7 space-y-5">
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-              Hi, I&apos;m{' '}
-              <span className="bg-gradient-to-r from-white via-rose-200 to-rose-400 bg-clip-text text-transparent animate-gradient-text">
-                Alisya Putri
-              </span>
-              <span className="block mt-2 bg-gradient-to-r from-rose-400 via-red-400 to-amber-200 bg-clip-text text-transparent animate-gradient-text min-h-[1.3em]">
-                {displayText}
-                <span className="animate-pulse text-rose-300">|</span>
-              </span>
-            </h1>
-
-            <p className="text-zinc-300/85 text-sm sm:text-base leading-relaxed max-w-xl">
-              Mahasiswa D3 Teknik Informatika di Politeknik Negeri Indramayu yang sehari-hari belajar pemrograman Python, pengembangan web, dan desain antarmuka aplikasi.
-            </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-800 via-rose-700 to-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_25px_rgba(190,18,60,0.45)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
-              >
-                Lihat Proyek <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href={GITHUB_PROFILE}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-rose-500/25 bg-[#16080d]/80 px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-rose-400/50 hover:bg-rose-950/40 hover:-translate-y-0.5 transition-all"
-              >
-                <GithubIcon className="h-4 w-4 text-rose-300" /> GitHub
-              </a>
-              <a
-                href={LINKEDIN_PROFILE}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-rose-500/25 bg-[#16080d]/80 px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-rose-400/50 hover:bg-rose-950/40 hover:-translate-y-0.5 transition-all"
-              >
-                <LinkedinIcon className="h-4 w-4 text-rose-300" /> LinkedIn
-              </a>
-            </div>
-          </div>
-
-          {/* Kartu ID Tanpa Tali dengan Foto Besar & Pinggiran Pas */}
-          <div className="md:col-span-5 flex flex-col items-center">
-            <div className="animate-float-card flex flex-col items-center">
-              <div
-                onMouseMove={handleCardMove}
-                onMouseLeave={resetCardMove}
-                onClick={() => setIsCardFlipped((prev) => !prev)}
-                style={{
-                  transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
-                }}
-                className="group relative w-[276px] rounded-[26px] border border-rose-500/35 bg-gradient-to-b from-[#260c15]/95 via-[#15060b]/95 to-[#0b0306] backdrop-blur-md p-4 shadow-[0_24px_60px_rgba(136,19,55,0.4)] transition-transform duration-150 ease-out cursor-pointer overflow-hidden"
-              >
-                <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-rose-500/20 blur-2xl group-hover:bg-rose-400/30 transition" />
-
-                {!isCardFlipped ? (
-                  <>
-                    {/* Foto Besar Proporsional dengan Pinggiran Pas */}
-                    <div className="relative w-full h-60 rounded-2xl overflow-hidden border border-rose-400/35 bg-[#120509] shadow-lg">
-                      {currentPhoto ? (
-                        <img
-                          src={currentPhoto}
-                          alt="Alisya Putri"
-                          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-tr from-red-950 via-rose-800 to-rose-600 text-white">
-                          <span className="text-5xl font-extrabold tracking-tight">AP</span>
-                          <span className="mt-2 text-[11px] text-rose-200/80">Informatics • 2026</span>
-                        </div>
-                      )}
-
-                      <div className="absolute top-2.5 left-2.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-2.5 py-0.5 text-[10px] font-medium text-rose-200">
-                        ID • 2026
-                      </div>
-
-                      <div className="absolute top-2.5 right-2.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 p-1.5 text-rose-200">
-                        <RotateCw className="h-3 w-3" />
-                      </div>
-
-                      {validPhotos.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setPhotoIdx((prev) => (prev + 1) % validPhotos.length);
-                          }}
-                          className="absolute bottom-2.5 right-2.5 rounded-full border border-rose-400/40 bg-black/70 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-medium text-rose-200 hover:bg-rose-600 hover:text-white transition"
-                        >
-                          Foto {(photoIdx % validPhotos.length) + 1}/{validPhotos.length}
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Nama & Jurusan di Bawah Foto */}
-                    <div className="mt-3.5 text-center space-y-0.5">
-                      <h2 className="text-lg font-bold tracking-tight text-white">Alisya Putri</h2>
-                      <p className="text-xs text-rose-300 font-medium">D3 Teknik Informatika</p>
-                    </div>
-
-                    {/* Footer ID Card */}
-                    <div className="mt-3.5 border-t border-rose-500/20 pt-2.5 flex items-center justify-between text-[11px] text-zinc-400">
-                      <span className="font-medium text-zinc-300">POLINDRA</span>
-                      <span className="rounded-md bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-300">
-                        TI-1A
-                      </span>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    {/* Sisi Belakang Kartu */}
-                    <div className="h-60 rounded-2xl border border-rose-500/20 bg-[#0d0407]/90 p-4 flex flex-col justify-between text-left">
-                      <div className="flex items-center justify-between text-[11px] text-rose-300">
-                        <span className="font-semibold">STUDENT CARD</span>
-                        <RotateCw className="h-3.5 w-3.5" />
-                      </div>
-
-                      <div className="space-y-3">
-                        <div>
-                          <p className="text-[10px] uppercase tracking-wider text-rose-400">Kampus</p>
-                          <p className="text-xs font-semibold text-white">Politeknik Negeri Indramayu</p>
-                        </div>
-                        <div>
-                          <p className="text-[10px] uppercase tracking-wider text-rose-400">Fokus Belajar</p>
-                          <p className="text-xs text-zinc-300">Python, Frontend Web, UI/UX Figma</p>
-                        </div>
-                        <div>
-                          <p className="text-[10px] uppercase tracking-wider text-rose-400">Asal</p>
-                          <p className="text-xs text-zinc-300">Subang, Jawa Barat</p>
-                        </div>
-                      </div>
-
-                      <p className="text-[10px] text-zinc-500">Klik kartu buat balik ke depan</p>
-                    </div>
-
-                    <div className="mt-3.5 text-center space-y-0.5">
-                      <h2 className="text-lg font-bold tracking-tight text-white">Alisya Putri</h2>
-                      <p className="text-xs text-rose-300 font-medium">@alisya-putri</p>
-                    </div>
-
-                    <div className="mt-3.5 border-t border-rose-500/20 pt-2.5 flex items-center justify-between text-[11px] text-zinc-400">
-                      <span className="font-medium text-zinc-300">2026</span>
-                      <span className="rounded-md bg-rose-500/15 px-2 py-0.5 text-[10px] font-semibold text-rose-300">
-                        ACTIVE
-                      </span>
-                    </div>
-                  </>
-                )}
+            <div className="space-y-6 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-rose-500/10 px-3.5 py-1 text-xs font-medium text-rose-300">
+                <Sparkles className="h-3.5 w-3.5" />
+                Open to Learn & Collaborate
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Skills & Languages */}
-        <section id="skills" className="space-y-6">
-          <RevealOnScroll>
-            <h2 className="text-2xl font-bold text-white">Tech Stack & Skills</h2>
-            <p className="text-sm text-zinc-400">Tools dan bahasa pemrograman yang saya gunakan untuk mengerjakan proyek.</p>
-          </RevealOnScroll>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SKILLS.map((item, idx) => {
-              const IconComponent = item.icon;
-              return (
-                <RevealOnScroll key={idx} delay={idx * 110}>
-                  <SpotlightCard className="group h-full rounded-2xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/80 to-[#0e0508]/90 backdrop-blur-sm p-5 hover:border-rose-500/45 hover:-translate-y-1 transition-all duration-300">
-                    <div className="mb-3 inline-flex rounded-xl bg-rose-500/15 p-2.5 text-rose-400 group-hover:scale-110 group-hover:bg-rose-500/25 transition">
-                      <IconComponent className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-semibold text-white">{item.title}</h3>
-                    <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">{item.desc}</p>
-                  </SpotlightCard>
-                </RevealOnScroll>
-              );
-            })}
-          </div>
-
-          {/* Bar Kemampuan Bahasa */}
-          <RevealOnScroll delay={220}>
-            <SpotlightCard className="rounded-2xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/80 to-[#0e0508]/90 backdrop-blur-sm p-5 sm:p-6">
-              <div className="flex items-center gap-2.5 mb-4">
-                <div className="rounded-lg bg-emerald-500/20 p-2 text-emerald-400">
-                  <Languages className="h-4 w-4" />
+              <div className="space-y-2">
+                <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                  Hi, I&apos;m Alisya Putri
+                </h1>
+                <div className="h-10 text-2xl font-bold text-rose-400 sm:text-3xl">
+                  <span>{displayedRole}</span>
+                  <span className="ml-0.5 inline-block h-7 w-0.5 animate-pulse bg-rose-400 align-middle" />
                 </div>
-                <h3 className="font-semibold text-white text-sm sm:text-base">Languages</h3>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                {LANGUAGES.map((lang, idx) => (
-                  <div key={idx} className="space-y-2">
-                    <div className="text-xs sm:text-sm font-medium text-zinc-200">
-                      {lang.name}
+              <p className="max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+                Mahasiswa D3 Teknik Informatika di Politeknik Negeri Indramayu
+                yang sehari-hari belajar pemrograman Python, pengembangan web,
+                dan desain antarmuka aplikasi.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/30 transition hover:bg-rose-500"
+                >
+                  Lihat Proyek
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+
+                <a
+                  href="https://github.com/alisya-putri"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-[#15070d]/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-400 hover:text-white"
+                >
+                  <Github className="h-4 w-4 text-rose-400" />
+                  GitHub
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/alisya-putri-05b70b319"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-[#15070d]/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-400 hover:text-white"
+                >
+                  <Linkedin className="h-4 w-4 text-rose-400" />
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <InteractiveIdCard />
+            </div>
+          </section>
+
+          {/* TECH STACK & SKILLS + LANGUAGE BARS */}
+          <section id="skills" className="space-y-8">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-bold text-white">
+                Tech Stack & Skills
+              </h2>
+              <p className="text-sm text-zinc-400">
+                Tools dan bahasa pemrograman yang kupakai ngerjain proyek.
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {SKILLS.map((skill) => {
+                const Icon = skill.icon;
+                return (
+                  <div
+                    key={skill.title}
+                    className="rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a0810]/85 to-[#0d0408]/85 p-5 backdrop-blur-sm transition hover:border-rose-500/40"
+                  >
+                    <div className="mb-3 inline-flex rounded-xl bg-rose-500/15 p-2.5 text-rose-400">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <div className="h-3.5 w-full rounded-full bg-white/15 border border-white/20 p-0.5 overflow-hidden shadow-inner">
+                    <h3 className="text-base font-bold text-white">
+                      {skill.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                      {skill.desc}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {skill.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-lg border border-rose-500/20 bg-rose-950/30 px-2.5 py-1 text-[11px] font-medium text-rose-200"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bar Kemampuan Bahasa (Hijau) */}
+            <div className="rounded-3xl border border-rose-500/15 bg-[#13050b]/85 p-6 backdrop-blur-sm">
+              <h3 className="mb-4 text-base font-bold text-white">
+                Kemampuan Bahasa
+              </h3>
+              <div className="grid gap-6 sm:grid-cols-2">
+                {LANGUAGES.map((lang) => (
+                  <div key={lang.name} className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-zinc-200">
+                        {lang.name}
+                      </span>
+                      <span className="font-medium text-emerald-400">
+                        {lang.level} ({lang.percent}%)
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800/90">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-green-400 to-lime-300 shadow-[0_0_14px_rgba(52,211,153,0.55)] transition-all duration-1000"
-                        style={{ width: `${lang.level}%` }}
+                        style={{ width: `${lang.percent}%` }}
+                        className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400"
                       />
                     </div>
                   </div>
                 ))}
               </div>
-            </SpotlightCard>
-          </RevealOnScroll>
-        </section>
+            </div>
+          </section>
 
-        {/* Education & Organizations */}
-        <section id="journey" className="space-y-6">
-          <RevealOnScroll>
-            <h2 className="text-2xl font-bold text-white">Education & Organizations</h2>
-            <p className="text-sm text-zinc-400">Riwayat pendidikan dan komunitas teknologi yang saya ikuti saat ini.</p>
-          </RevealOnScroll>
+          {/* EDUCATION & ORGANIZATIONS */}
+          <section id="journey" className="space-y-6">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-bold text-white">
+                Education & Organizations
+              </h2>
+              <p className="text-sm text-zinc-400">
+                Riwayat pendidikan dan komunitas teknologi yang saya ikuti saat
+                ini.
+              </p>
+            </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {/* Kotak Riwayat Pendidikan */}
-            <RevealOnScroll delay={100}>
-              <SpotlightCard className="h-full rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/80 to-[#0e0508]/90 backdrop-blur-sm p-6 space-y-5 hover:border-rose-500/40 transition-all duration-300">
-                <div className="flex items-center gap-3">
+            <div className="grid gap-6 md:grid-cols-2">
+              {/* Kartu Pendidikan */}
+              <div className="h-full rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/85 to-[#0d0408]/85 p-6 backdrop-blur-sm">
+                <div className="mb-5 flex items-center gap-3">
                   <div className="rounded-xl bg-rose-500/15 p-2.5 text-rose-400">
                     <GraduationCap className="h-5 w-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-white">Riwayat Pendidikan</h3>
+                  <h3 className="text-lg font-bold text-white">
+                    Riwayat Pendidikan
+                  </h3>
                 </div>
 
                 <div className="space-y-4">
-                  {EDUCATION.map((edu, idx) => (
+                  {EDUCATION.map((edu) => (
                     <div
-                      key={idx}
-                      className="rounded-2xl border border-rose-500/10 bg-[#0b0407]/80 p-4 space-y-1.5 hover:border-rose-500/30 transition"
+                      key={edu.school}
+                      className="space-y-1.5 rounded-2xl border border-rose-500/10 bg-[#0b0407]/80 p-4 transition hover:border-rose-500/30"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="font-semibold text-white text-sm">{edu.institution}</h4>
+                        <h4 className="text-sm font-bold text-white">
+                          {edu.school}
+                        </h4>
                         <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-medium text-rose-300">
                           {edu.period}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-rose-400">{edu.program}</p>
-                      <p className="text-xs text-zinc-400 leading-relaxed">{edu.detail}</p>
+                      <p className="text-xs font-medium text-rose-300/90">
+                        {edu.major}
+                      </p>
+                      <p className="text-xs leading-relaxed text-zinc-400">
+                        {edu.detail}
+                      </p>
                     </div>
                   ))}
                 </div>
-              </SpotlightCard>
-            </RevealOnScroll>
+              </div>
 
-            {/* Kotak Organisasi & Komunitas */}
-            <RevealOnScroll delay={240}>
-              <SpotlightCard className="h-full rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/80 to-[#0e0508]/90 backdrop-blur-sm p-6 space-y-5 hover:border-rose-500/40 transition-all duration-300">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-red-500/15 p-2.5 text-red-400">
+              {/* Kartu Organisasi & Komunitas */}
+              <div className="h-full rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/85 to-[#0d0408]/85 p-6 backdrop-blur-sm">
+                <div className="mb-5 flex items-center gap-3">
+                  <div className="rounded-xl bg-rose-500/15 p-2.5 text-rose-400">
                     <Users className="h-5 w-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-white">Organisasi & Komunitas</h3>
+                  <h3 className="text-lg font-bold text-white">
+                    Organisasi & Komunitas
+                  </h3>
                 </div>
 
                 <div className="space-y-4">
-                  {ORGANIZATIONS.map((org, idx) => (
+                  {ORGANIZATIONS.map((org) => (
                     <div
-                      key={idx}
-                      className="rounded-2xl border border-rose-500/10 bg-[#0b0407]/80 p-4 space-y-1.5 hover:border-rose-500/30 transition"
+                      key={org.name}
+                      className="space-y-1.5 rounded-2xl border border-rose-500/10 bg-[#0b0407]/80 p-4 transition hover:border-rose-500/30"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="font-semibold text-white text-sm">{org.name}</h4>
-                        <span className="rounded-full bg-red-500/15 px-2.5 py-0.5 text-[11px] font-medium text-red-300">
+                        <h4 className="text-sm font-bold text-white">
+                          {org.name}
+                        </h4>
+                        <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-medium text-rose-300">
                           {org.period}
                         </span>
                       </div>
-                      <p className="text-xs font-medium text-rose-400">{org.role}</p>
-                      <p className="text-xs text-zinc-400 leading-relaxed">{org.detail}</p>
+                      <p className="text-xs font-medium text-rose-300/90">
+                        {org.role}
+                      </p>
+                      <p className="text-xs leading-relaxed text-zinc-400">
+                        {org.detail}
+                      </p>
                     </div>
                   ))}
                 </div>
-              </SpotlightCard>
-            </RevealOnScroll>
-          </div>
-        </section>
+              </div>
+            </div>
+          </section>
 
-        {/* Projects */}
-        <section id="projects" className="space-y-6">
-          <RevealOnScroll>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <h2 className="text-2xl font-bold text-white">Featured Projects</h2>
-                <p className="text-sm text-zinc-400">Pilih kategori atau klik kartu proyek buat lihat detailnya.</p>
+          {/* FEATURED PROJECTS */}
+          <section id="projects" className="space-y-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="space-y-1.5">
+                <h2 className="text-2xl font-bold text-white">
+                  Featured Projects
+                </h2>
+                <p className="text-sm text-zinc-400">
+                  Kumpulan proyek pemrograman, UI/UX, dan web yang pernah
+                  kubangun.
+                </p>
               </div>
 
+              {/* Filter Kategori Proyek */}
               <div className="flex flex-wrap gap-2">
-                {FILTER_TABS.map((tab) => (
+                {['All', 'Python', 'Web', 'UI/UX'].map((category) => (
                   <button
-                    key={tab}
-                    onClick={() => setActiveFilter(tab)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
-                      activeFilter === tab
-                        ? 'bg-gradient-to-r from-red-800 to-rose-600 text-white shadow-[0_0_15px_rgba(225,29,72,0.4)]'
-                        : 'border border-rose-500/20 bg-[#14070b]/80 text-zinc-300 hover:border-rose-400/40 hover:text-white'
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveFilter(category)}
+                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                      activeFilter === category
+                        ? 'bg-rose-600 text-white shadow-md shadow-rose-600/30'
+                        : 'border border-rose-500/20 bg-[#14060c]/80 text-zinc-300 hover:border-rose-400/50 hover:text-white'
                     }`}
                   >
-                    {tab}
+                    {category}
                   </button>
                 ))}
               </div>
             </div>
-          </RevealOnScroll>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {filteredProjects.map((project, idx) => (
-              <RevealOnScroll key={project.id} delay={idx * 90}>
-                <SpotlightCard
-                  onClick={() => setSelectedProject(project)}
-                  className="group h-full cursor-pointer rounded-2xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/80 to-[#0e0508]/90 backdrop-blur-sm p-6 hover:border-rose-500/45 hover:-translate-y-1 transition-all duration-300"
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project) => (
+                <a
+                  key={project.title}
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex flex-col justify-between rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a0810]/85 to-[#0c0307]/90 p-5 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rose-500/45"
                 >
-                  <div className="flex items-center justify-between text-xs text-zinc-400 mb-3">
-                    <span className="inline-flex items-center gap-1.5 text-rose-400 font-medium">
-                      <FolderGit2 className="h-4 w-4" /> {project.category}
-                    </span>
-                    <span>{project.year}</span>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-[11px] font-medium text-rose-300">
+                        {project.badge}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-rose-400" />
+                    </div>
+
+                    <h3 className="text-base font-bold text-white group-hover:text-rose-300">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-xs leading-relaxed text-zinc-400">
+                      {project.description}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white group-hover:text-rose-200 transition flex items-center justify-between">
-                    {project.title}
-                    <ArrowUpRight className="h-4 w-4 text-zinc-500 group-hover:text-rose-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-                  </h3>
-
-                  <p className="mt-2 text-xs sm:text-sm text-zinc-400 line-clamp-2">
-                    {project.description}
-                  </p>
-
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {project.tech.map((t, i) => (
+                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-rose-500/10 pt-3">
+                    {project.tech.map((t) => (
                       <span
-                        key={i}
-                        className="rounded-lg border border-rose-500/15 bg-rose-950/30 px-2.5 py-1 text-[11px] text-rose-200/90"
+                        key={t}
+                        className="rounded-md bg-white/5 px-2 py-0.5 text-[11px] text-zinc-300"
                       >
                         {t}
                       </span>
                     ))}
                   </div>
-                </SpotlightCard>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact / Tautan Akun */}
-        <RevealOnScroll>
-          <section id="contact">
-            <SpotlightCard className="rounded-3xl border border-rose-500/20 bg-gradient-to-br from-[#1f0a11]/90 via-[#12060a]/95 to-[#0b0306] backdrop-blur-sm p-8 text-center space-y-5">
-              <div className="mx-auto inline-flex rounded-2xl bg-rose-500/15 p-3 text-rose-400">
-                <Code2 className="h-6 w-6" />
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">Get in Touch</h2>
-              <p className="mx-auto max-w-md text-sm text-zinc-300/80">
-                Ayo terhubung denganku di sosial media.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3 pt-2">
-                <a
-                  href={`mailto:${EMAIL_ADDRESS}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-800 to-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(225,29,72,0.4)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
-                >
-                  <Mail className="h-4 w-4" /> Email
                 </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-500/25 bg-[#0c0407] px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-rose-400/50 hover:-translate-y-0.5 transition-all"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-4 w-4 text-emerald-400" /> Email Tersalin
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-4 w-4 text-rose-300" /> Salin Email
-                    </>
-                  )}
-                </button>
-                <a
-                  href={GITHUB_PROFILE}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-500/25 bg-[#0c0407] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-rose-400/50 hover:-translate-y-0.5 transition-all"
-                >
-                  <GithubIcon className="h-4 w-4 text-rose-300" /> GitHub
-                </a>
-                <a
-                  href={LINKEDIN_PROFILE}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-500/25 bg-[#0c0407] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-rose-400/50 hover:-translate-y-0.5 transition-all"
-                >
-                  <LinkedinIcon className="h-4 w-4 text-rose-300" /> LinkedIn
-                </a>
-              </div>
-            </SpotlightCard>
-          </section>
-        </RevealOnScroll>
-      </main>
-
-      {/* Modal Detail Proyek */}
-      {selectedProject && (
-        <div
-          onClick={() => setSelectedProject(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-3xl border border-rose-500/25 bg-gradient-to-b from-[#1e0910] to-[#0f0408] p-6 sm:p-8 shadow-2xl space-y-5"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span className="text-xs font-medium text-rose-400">
-                  {selectedProject.category} • {selectedProject.year}
-                </span>
-                <h3 className="mt-1 text-xl font-bold text-white">{selectedProject.title}</h3>
-              </div>
-              <button
-                onClick={() => setSelectedProject(null)}
-                className="rounded-full border border-rose-500/20 p-2 text-zinc-400 hover:bg-rose-500/15 hover:text-white transition"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              {selectedProject.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {selectedProject.tech.map((t, i) => (
-                <span
-                  key={i}
-                  className="rounded-lg bg-rose-500/15 border border-rose-500/30 px-3 py-1 text-xs text-rose-200"
-                >
-                  {t}
-                </span>
               ))}
             </div>
+          </section>
 
-            <div className="pt-2 flex justify-end">
-              <a
-                href={selectedProject.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-800 to-rose-600 px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition"
-              >
-                <GithubIcon className="h-4 w-4" /> Buka Repositori
-              </a>
+          {/* CONTACT SECTION */}
+          <section id="contact">
+            <div className="rounded-3xl border border-rose-500/20 bg-gradient-to-br from-[#1f0a13]/90 via-[#13050b]/90 to-[#0b0306]/90 p-8 text-center backdrop-blur-md sm:p-10">
+              <div className="mx-auto max-w-xl space-y-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300">
+                  <MapPin className="h-3.5 w-3.5" />
+                  Indramayu / Subang, Indonesia
+                </span>
+
+                <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                  Let&apos;s Connect!
+                </h2>
+
+                <p className="text-sm leading-relaxed text-zinc-300">
+                  Tertarik diskusi soal proyek pemrograman, UI/UX, atau
+                  kolaborasi belajar bareng? Jangan ragu buat hubungi saya.
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <a
+                    href="mailto:alisyaputrihaquent@gmail.com"
+                    className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/30 transition hover:bg-rose-500"
+                  >
+                    <Mail className="h-4 w-4" />
+                    alisyaputrihaquent@gmail.com
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-[#15070d] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-400 hover:text-white"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4 text-emerald-400" />
+                        Tersalin
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-4 w-4 text-rose-400" />
+                        Salin Email
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </section>
+        </main>
+
+        {/* FOOTER */}
+        <footer className="border-t border-rose-500/10 py-6 text-center text-xs text-zinc-500">
+          © 2026 Alisya Putri • Built with React, Tailwind CSS & Vercel
+        </footer>
+      </div>
     </div>
   );
 }
