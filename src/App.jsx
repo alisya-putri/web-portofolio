@@ -1,827 +1,614 @@
-import React, { useState, useEffect, useRef } from 'react';
-import {
-  ArrowUpRight,
-  Github,
-  Linkedin,
-  Mail,
-  Code2,
-  Terminal,
-  Palette,
-  Wrench,
-  GraduationCap,
-  Users,
-  Sparkles,
-  MapPin,
-  Copy,
-  Check,
-  Camera,
-} from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
 
-// ==========================================
-// 1. DATA PORTOFOLIO (BISA DIEDIT DI SINI)
-// ==========================================
-const ROLES = [
-  'Informatics Student',
-  'AI & Data Learner',
-  'UI/UX Enthusiast',
-  'Python Programmer',
+const NAV_LINKS = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Journey", href: "#journey" },
+  { label: "Projects", href: "#projects" },
 ];
 
-const SKILLS = [
+const SKILL_GROUPS = [
   {
-    title: 'Frontend Web',
-    icon: Code2,
-    items: ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'React'],
-    desc: 'Membangun tampilan web responsif dan interaktif.',
+    title: "Programming & Web",
+    items: ["Python", "C++", "JavaScript", "HTML & CSS", "React", "Tailwind CSS"],
   },
   {
-    title: 'Programming',
-    icon: Terminal,
-    items: ['Python', 'C++', 'CLI App', 'Problem Solving'],
-    desc: 'Logika pemrograman, struktur data, dan aplikasi berbasis terminal.',
+    title: "Systems & Networking",
+    items: ["Ubuntu Linux", "Computer Networking", "CCNA: ITN", "PC Hardware", "Git & GitHub"],
   },
   {
-    title: 'UI/UX Design',
-    icon: Palette,
-    items: ['Figma', 'Wireframing', 'Mobile Prototyping'],
-    desc: 'Merancang alur pengguna dan prototipe antarmuka aplikasi.',
-  },
-  {
-    title: 'Tools & System',
-    icon: Wrench,
-    items: ['VS Code', 'Git & GitHub', 'Ubuntu Linux', 'Vercel'],
-    desc: 'Version control, lingkungan kerja Linux, dan deployment web.',
+    title: "Design & Tools",
+    items: ["Figma UI/UX", "VS Code", "Dev-C++", "Google Colab", "ibisPaint", "CapCut"],
   },
 ];
 
-const LANGUAGES = [
-  { name: 'Bahasa Indonesia', level: 'Native / Fasih', percent: 100 },
-  { name: 'Bahasa Inggris', level: 'Intermediate', percent: 75 },
-];
-
-const EDUCATION = [
+const JOURNEY = [
   {
-    school: 'Politeknik Negeri Indramayu (Polindra)',
-    major: 'D3 Teknik Informatika • Kelas TI-1A',
-    period: '2026 — Sekarang',
-    detail: 'Fokus pada dasar pemrograman, algoritma, pengembangan web, dan rekayasa perangkat lunak.',
+    period: "Aug 2026 – Present",
+    title: "D3 Informatics Engineering — Class TI-1A",
+    org: "Politeknik Negeri Indramayu",
+    detail:
+      "Focusing on programming fundamentals, computer networking, UI/UX interaction, and web development.",
   },
   {
-    school: 'SMAN 3 Subang',
-    major: 'Pendidikan Menengah Atas',
-    period: 'Lulus 2026',
-    detail: 'Aktif mengembangkan minat di bidang teknologi, literasi bahasa Inggris, dan desain digital.',
-  },
-];
-
-const ORGANIZATIONS = [
-  {
-    name: 'Google Developer Groups (GDGoC & GDG Bogor)',
-    role: 'Community Member & Study Jam Participant',
-    period: '2026 — Sekarang',
-    detail: 'Mengikuti sesi belajar teknologi, cloud, dan pengembangan AI bersama komunitas developer.',
+    period: "Nov 2026 – Present",
+    title: "Active Member",
+    org: "GDG on Campus IPB & GDG Bogor",
+    detail:
+      "Joining virtual Study Jam sessions covering project pitching and AI-assisted software development.",
   },
   {
-    name: 'Dicoding IDCamp & Google Skills Arcade',
-    role: 'AI & Python Learning Path',
-    period: '2026 — Sekarang',
-    detail: 'Menyelesaikan modul pemrograman Python, dasar Artificial Intelligence, dan studi kasus praktis.',
+    period: "Sep – Oct 2026",
+    title: "CCNA: ITN & IT Essentials 8",
+    org: "Cisco Networking Academy",
+    detail:
+      "Completed foundational coursework in networking protocols, switching basics, and hardware troubleshooting.",
+  },
+  {
+    period: "2024 – 2026",
+    title: "Google AI Fundamentals & Communication Certificates",
+    org: "Coursera",
+    detail:
+      "Earned three certificates covering Google AI fundamentals, English grammar, and effective communication.",
+  },
+  {
+    period: "Graduated 2026",
+    title: "Social Sciences Track",
+    org: "SMAN 3 Subang",
+    detail:
+      "Built strong analytical and communication habits before transitioning into Informatics Engineering.",
   },
 ];
 
 const PROJECTS = [
   {
-    title: 'aplikasi-tiket-bus-antarkota',
-    category: 'Python',
-    badge: 'Python • CLI App',
-    description:
-      'Aplikasi pemesanan tiket bus antarkota berbasis terminal dengan fitur cek jadwal, pemilihan kursi, validasi data, serta penyimpanan file otomatis.',
-    tech: ['Python', 'File I/O', 'CLI'],
-    github: 'https://github.com/alisya-putri/aplikasi-tiket-bus-antarkota',
+    title: "Youngvest",
+    category: "Web App",
+    stack: ["HTML/CSS/JS", "ibisPaint", "Web App"],
+    summary:
+      "Japanese-game-inspired habit and journal web app with custom frog and pond artwork, dynamic time-of-day themes, stamp-framed journal pages, and streak tracking.",
   },
   {
-    title: 'uiux-kantin-kampus',
-    category: 'UI/UX',
-    badge: 'Figma • Mobile Prototype',
-    description:
-      'Desain prototipe aplikasi mobile "Kantin Kampus Polindra" untuk memudahkan mahasiswa memesan makanan dan minuman tanpa antre lama.',
-    tech: ['Figma', 'UI/UX', 'Prototyping'],
-    github: 'https://github.com/alisya-putri/uiux-kantin-kampus',
+    title: "Cozy Gadget Fixer",
+    category: "Web App",
+    stack: ["HTML", "CSS", "JavaScript"],
+    summary:
+      "Retro pixel-art browser game simulating a repair workbench for fixing Wi-Fi routers, LAN cables, and smartphones with sticker decoration.",
   },
   {
-    title: 'hand-gesture-trend-blur',
-    category: 'Python',
-    badge: 'Computer Vision • Python',
-    description:
-      'Aplikasi pengenalan gestur tangan real-time melalui webcam menggunakan OpenCV dan MediaPipe dengan efek visual interaktif.',
-    tech: ['Python', 'OpenCV', 'MediaPipe'],
-    github: 'https://github.com/alisya-putri/hand-gesture-trend-blur',
+    title: "Hand Gesture Recognition",
+    category: "Python & AI",
+    stack: ["Python", "OpenCV", "MediaPipe"],
+    summary:
+      "Real-time hand tracking and gesture detection app built for PKKMB campus orientation.",
   },
   {
-    title: 'pemesanan-denah-kursi',
-    category: 'Python',
-    badge: 'Python • CLI App',
-    description:
-      'Simulasi sistem reservasi dan visualisasi denah kursi secara interaktif di terminal menggunakan struktur data matriks.',
-    tech: ['Python', 'Algoritma', 'CLI'],
-    github: 'https://github.com/alisya-putri/pemesanan-denah-kursi',
+    title: "Campus Canteen App Prototype",
+    category: "UI/UX",
+    stack: ["Figma", "Prototyping", "Mobile UI"],
+    summary:
+      "Interactive mobile UI/UX flow designed to streamline menu browsing and ordering at the campus canteen.",
   },
   {
-    title: 'penghitung-BMI',
-    category: 'Python',
-    badge: 'Python • Terminal App',
-    description:
-      'Program kalkulator Indeks Massa Tubuh (BMI) berbasis terminal untuk menghitung kategori kesehatan berdasarkan tinggi dan berat badan.',
-    tech: ['Python', 'Logic'],
-    github: 'https://github.com/alisya-putri/penghitung-BMI',
+    title: "Bus Ticket Management CLI",
+    category: "Python & AI",
+    stack: ["Python", "File I/O", "CLI"],
+    summary:
+      "Menu-driven ticket sales system with seat map rendering, CRUD operations, search, reporting, and input validation.",
   },
   {
-    title: 'web-portofolio',
-    category: 'Web',
-    badge: 'Frontend • React & Tailwind',
-    description:
-      'Website portofolio personal interaktif bergaya Dark Rose dengan latar gelombang partikel, kartu ID 3D, dan filter proyek.',
-    tech: ['React', 'Tailwind CSS', 'Vite'],
-    github: 'https://github.com/alisya-putri/web-portofolio',
+    title: "Student Data Management CLI",
+    category: "Python & AI",
+    stack: ["Python", "Modular Code", "Validation"],
+    summary:
+      "Multi-module console program handling persistent student records, NIM validation loops, and structured tables.",
   },
 ];
 
-// ==========================================
-// 2. LATAR GELOMBANG PARTIKEL DARK ROSE
-// ==========================================
-function ParticleWaveBackground() {
+const CATEGORIES = ["All", "Web App", "Python & AI", "UI/UX"];
+
+function ArrowUpRightIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7 17L17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
+function SparkIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+    </svg>
+  );
+}
+
+function ParticleWave() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let frameId = 0;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener('resize', handleResize);
 
-    // Palet warna gelap rose
-    const rosePalette = [
-      { r: 159, g: 18, b: 57 },   // #9f1239 - deep rose
-      { r: 225, g: 29, b: 72 },   // #e11d48 - rose utama
-      { r: 244, g: 63, b: 94 },   // #f43f5e - vibrant rose
-      { r: 251, g: 113, b: 133 }, // #fb7185 - bright rose
-      { r: 253, g: 164, b: 175 }, // #fda4af - soft rose highlight
+    resize();
+    window.addEventListener("resize", resize);
+
+    const cols = 42;
+    const rows = 14;
+    const palette = [
+      "rgba(244, 63, 94, 0.55)",
+      "rgba(251, 113, 133, 0.45)",
+      "rgba(253, 164, 175, 0.35)",
     ];
 
-    const particleCount = 1100;
-    const particles = Array.from({ length: particleCount }, () => {
-      const spreadRaw = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
-      const color = rosePalette[Math.floor(Math.random() * rosePalette.length)];
+    const render = (time) => {
+      const t = time * 0.0012;
+      ctx.clearRect(0, 0, width, height);
 
-      return {
-        u: Math.random(),
-        v: spreadRaw * 2,
-        speed: 0.00045 + Math.random() * 0.00055,
-        size: 0.7 + Math.random() * 1.4,
-        phase: Math.random() * Math.PI * 2,
-        twistFactor: 0.6 + Math.random() * 0.8,
-        color,
-        baseAlpha: 0.25 + Math.random() * 0.65,
-      };
-    });
+      for (let r = 0; r < rows; r += 1) {
+        const yBase = height * 0.25 + (r / rows) * (height * 0.72);
+        const radius = 1 + (r / rows) * 1.4;
+        ctx.fillStyle = palette[r % palette.length];
 
-    let time = 0;
-
-    const render = () => {
-      time += 0.012;
-
-      ctx.fillStyle = '#090306';
-      ctx.fillRect(0, 0, width, height);
-
-      // Cahaya ambient rose halus di belakang gelombang
-      const ambientGlow = ctx.createRadialGradient(
-        width * 0.72,
-        height * 0.68,
-        20,
-        width * 0.72,
-        height * 0.68,
-        width * 0.55
-      );
-      ambientGlow.addColorStop(0, 'rgba(225, 29, 72, 0.11)');
-      ambientGlow.addColorStop(0.5, 'rgba(136, 19, 55, 0.05)');
-      ambientGlow.addColorStop(1, 'rgba(9, 3, 6, 0)');
-      ctx.fillStyle = ambientGlow;
-      ctx.fillRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        // Gerak maju terus dari kiri ke kanan
-        p.u += p.speed;
-        if (p.u > 1.05) {
-          p.u = -0.05;
+        for (let c = 0; c < cols; c += 1) {
+          const x = (c / (cols - 1)) * width;
+          const wave =
+            Math.sin(c * 0.28 + t + r * 0.35) * 18 +
+            Math.cos(c * 0.14 - t * 0.8 + r * 0.5) * 12;
+          ctx.beginPath();
+          ctx.arc(x, yBase + wave, radius, 0, Math.PI * 2);
+          ctx.fill();
         }
-
-        const x = p.u * width;
-
-        // Kurva gelombang menyapu dari kiri bawah ke kanan tengah
-        const baseCurveY =
-          height * (0.86 - Math.pow(Math.max(0, p.u), 1.35) * 0.36) +
-          Math.sin(p.u * Math.PI * 2.2 - time * 0.8) * 28;
-
-        const ribbonThickness = 48 + p.u * 75;
-        const waveOffset =
-          p.v * ribbonThickness * Math.cos(p.u * 4.5 - time * p.twistFactor + p.phase * 0.25) +
-          Math.sin(p.u * 6 + time + p.phase) * 14 * Math.abs(p.v);
-
-        const y = baseCurveY + waveOffset;
-
-        const coreFocus = Math.max(0, 1 - Math.abs(p.v) * 1.15);
-        const twinkle = 0.75 + 0.25 * Math.sin(time * 2.5 + p.phase);
-        const alpha = p.baseAlpha * (0.35 + coreFocus * 0.85) * twinkle;
-
-        ctx.beginPath();
-        ctx.arc(x, y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${alpha.toFixed(3)})`;
-        ctx.fill();
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      frameId = window.requestAnimationFrame(render);
     };
 
-    render();
+    frameId = window.requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('resize', handleResize);
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-75"
+      aria-hidden="true"
     />
   );
 }
 
-// ==========================================
-// 3. KARTU ID INTERAKTIF (TANPA TALI)
-// ==========================================
-function InteractiveIdCard() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [availablePhotos, setAvailablePhotos] = useState([]);
-  const [photoIndex, setPhotoIndex] = useState(0);
+function IdCard() {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
-  // Otomatis deteksi foto di folder public (foto.jpg, foto1.jpg, foto2.jpg, foto3.jpg)
-  useEffect(() => {
-    const candidates = ['/foto1.jpg', '/foto2.jpg', '/foto3.jpg', '/foto.jpg'];
-    Promise.all(
-      candidates.map(
-        (src) =>
-          new Promise((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve(src);
-            img.onerror = () => resolve(null);
-            img.src = src;
-          })
-      )
-    ).then((results) => {
-      const valid = results.filter(Boolean);
-      setAvailablePhotos(valid);
-    });
-  }, []);
-
-  const handleMouseMove = (e) => {
+  const handleMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -y * 14, y: x * 14 });
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -py * 12, ry: px * 12 });
   };
 
-  const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
-  };
-
-  const nextPhoto = () => {
-    if (availablePhotos.length > 1) {
-      setPhotoIndex((prev) => (prev + 1) % availablePhotos.length);
-    }
+  const resetTilt = () => {
+    setTilt({ rx: 0, ry: 0 });
   };
 
   return (
     <div
-      className="flex justify-center lg:justify-end"
-      style={{ perspective: '1000px' }}
+      className="mx-auto w-full max-w-sm"
+      style={{ perspective: "1000px" }}
+      onMouseMove={handleMove}
+      onMouseLeave={resetTilt}
     >
       <div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
+        className="relative overflow-hidden rounded-3xl border border-rose-300/25 bg-gradient-to-b from-[#230e18]/90 via-[#16080f]/95 to-[#0c0609]/95 p-6 shadow-2xl shadow-rose-950/60 backdrop-blur-xl transition-transform duration-200 ease-out"
         style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.5s ease' : 'transform 0.08s ease-out',
+          transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+          transformStyle: "preserve-3d",
         }}
-        className="relative w-full max-w-[310px] rounded-3xl border border-rose-500/30 bg-gradient-to-b from-[#1c0911]/95 via-[#12050a]/95 to-[#0b0306]/95 p-4 shadow-[0_0_50px_-12px_rgba(225,29,72,0.45)] backdrop-blur-md"
       >
-        {/* Header Kartu ID */}
-        <div className="mb-3 flex items-center justify-between">
-          <span className="rounded-full border border-rose-500/30 bg-rose-500/15 px-3 py-1 text-[11px] font-semibold tracking-wider text-rose-300">
-            TI - 1A
+        <div className="mb-5 flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/30 bg-rose-500/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-rose-200">
+            <SparkIcon />
+            Student Dev Card
           </span>
-          <span className="flex items-center gap-1.5 text-[11px] text-zinc-400">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-            Active Student
-          </span>
+          <span className="text-xs font-medium text-rose-200/70">TI-1A</span>
         </div>
 
-        {/* Bingkai Foto Portrait Proporsional */}
-        <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-rose-500/20 bg-gradient-to-br from-[#290b16] to-[#110408]">
-          {availablePhotos.length > 0 ? (
-            <>
-              <img
-                src={availablePhotos[photoIndex]}
-                alt="Alisya Putri"
-                className="h-full w-full object-cover object-top"
-              />
-              {availablePhotos.length > 1 && (
-                <button
-                  type="button"
-                  onClick={nextPhoto}
-                  className="absolute bottom-2.5 right-2.5 flex items-center gap-1 rounded-full border border-white/15 bg-black/70 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm transition hover:bg-rose-600"
-                >
-                  <Camera className="h-3 w-3" />
-                  Foto {photoIndex + 1}/{availablePhotos.length}
-                </button>
-              )}
-            </>
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-              <div className="mb-3 flex h-20 w-20 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/15 text-3xl font-extrabold tracking-tight text-rose-300">
-                AP
-              </div>
-              <p className="text-xs font-medium tracking-widest uppercase text-rose-300/80">
-                Informatics • 2026
-              </p>
-            </div>
-          )}
+        <div className="mb-5 flex items-center gap-4">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-rose-300/30 bg-gradient-to-br from-rose-500 to-pink-700 font-display text-2xl font-extrabold text-white shadow-lg shadow-rose-700/40">
+            AP
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-bold text-white">
+              Alisya Putri
+            </h2>
+            <p className="text-xs text-rose-200/80">
+              D3 Informatics Engineering
+            </p>
+            <p className="text-[11px] text-rose-300/70">
+              Politeknik Negeri Indramayu
+            </p>
+          </div>
         </div>
 
-        {/* Identitas Bawah Kartu ID */}
-        <div className="mt-4 space-y-1 text-center">
-          <h3 className="text-lg font-bold tracking-tight text-white">
-            Alisya Putri
-          </h3>
-          <p className="text-xs font-medium text-rose-300/90">
-            D3 Teknik Informatika
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between border-t border-rose-500/15 pt-3 text-[11px] font-medium text-zinc-400">
-          <span>POLINDRA</span>
-          <span className="text-rose-400">2026</span>
+        <div className="grid grid-cols-3 gap-2.5 border-t border-rose-200/15 pt-4 text-center">
+          <div className="rounded-xl bg-white/5 px-2 py-2.5">
+            <p className="font-display text-lg font-bold text-white">6+</p>
+            <p className="text-[10px] uppercase tracking-wide text-rose-200/70">
+              Projects
+            </p>
+          </div>
+          <div className="rounded-xl bg-white/5 px-2 py-2.5">
+            <p className="font-display text-lg font-bold text-white">2026</p>
+            <p className="text-[10px] uppercase tracking-wide text-rose-200/70">
+              Cohort
+            </p>
+          </div>
+          <div className="rounded-xl bg-white/5 px-2 py-2.5">
+            <p className="font-display text-lg font-bold text-white">AI</p>
+            <p className="text-[10px] uppercase tracking-wide text-rose-200/70">
+              Goal
+            </p>
+          </div>
         </div>
       </div>
     </div>
   );
 }
-
-// ==========================================
-// 4. HALAMAN UTAMA APLIKASI
-// ==========================================
+``
 export default function App() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayedRole, setDisplayedRole] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [copied, setCopied] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Efek mengetik (Typewriter) untuk role
-  useEffect(() => {
-    const currentRole = ROLES[roleIndex];
-    const typingSpeed = isDeleting ? 45 : 85;
-
-    const timer = setTimeout(() => {
-      if (!isDeleting && displayedRole.length < currentRole.length) {
-        setDisplayedRole(currentRole.slice(0, displayedRole.length + 1));
-      } else if (!isDeleting && displayedRole.length === currentRole.length) {
-        setTimeout(() => setIsDeleting(true), 1400);
-      } else if (isDeleting && displayedRole.length > 0) {
-        setDisplayedRole(currentRole.slice(0, displayedRole.length - 1));
-      } else if (isDeleting && displayedRole.length === 0) {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % ROLES.length);
-      }
-    }, typingSpeed);
-
-    return () => clearTimeout(timer);
-  }, [displayedRole, isDeleting, roleIndex]);
-
-  const filteredProjects =
-    activeFilter === 'All'
+  const visibleProjects =
+    activeCategory === "All"
       ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeFilter);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText('alisyaputrihaquent@gmail.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+      : PROJECTS.filter((item) => item.category === activeCategory);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#090306] text-zinc-100 selection:bg-rose-500 selection:text-white">
-      {/* Background Gelombang Partikel Dark Rose */}
-      <ParticleWaveBackground />
+    <div className="relative min-h-screen overflow-x-clip bg-[#0c0609] text-rose-50 selection:bg-rose-500/40 selection:text-white">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        html { scroll-behavior: smooth; }
+        body {
+          background-color: #0c0609;
+          font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+          margin: 0;
+        }
+        .font-display { font-family: 'Outfit', system-ui, sans-serif; }
+      `}</style>
 
-      {/* Konten Utama di Atas Background */}
-      <div className="relative z-10">
-        {/* NAVBAR */}
-        <header className="sticky top-0 z-30 border-b border-rose-500/10 bg-[#090306]/75 backdrop-blur-md">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-            <a
-              href="#about"
-              className="text-base font-bold tracking-tight text-white"
-            >
-              Alisya<span className="text-rose-500">.</span>
-            </a>
+      <ParticleWave />
 
-            <nav className="hidden items-center gap-7 text-sm text-zinc-300 sm:flex">
-              <a href="#about" className="transition hover:text-rose-400">
-                About
-              </a>
-              <a href="#skills" className="transition hover:text-rose-400">
-                Skills
-              </a>
-              <a href="#journey" className="transition hover:text-rose-400">
-                Journey
-              </a>
-              <a href="#projects" className="transition hover:text-rose-400">
-                Projects
-              </a>
-            </nav>
+      <div
+        className="pointer-events-none fixed -top-40 left-1/2 z-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-rose-600/20 blur-[120px]"
+        aria-hidden="true"
+      />
 
+      <header className="fixed left-0 right-0 top-4 z-50 px-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-rose-200/20 bg-[#14080e]/75 px-4 py-2.5 shadow-lg shadow-black/40 backdrop-blur-md sm:px-6">
+          <a
+            href="#about"
+            className="font-display text-sm font-bold tracking-tight text-white sm:text-base"
+          >
+            Alisya<span className="text-rose-400">.</span>
+          </a>
+
+          <nav className="hidden items-center gap-5 sm:flex">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-xs font-medium text-rose-100/85 transition hover:text-rose-300 sm:text-sm"
+              >
+                {link.label}
+              </a>
+            ))}
             <a
               href="#contact"
-              className="rounded-full bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-500"
+              className="rounded-full bg-gradient-to-r from-rose-600 to-pink-500 px-4 py-1.5 text-xs font-semibold text-white shadow-md shadow-rose-600/30 transition hover:brightness-110 sm:text-sm"
             >
               Contact
             </a>
-          </div>
-        </header>
+          </nav>
 
-        {/* MAIN CONTAINER */}
-        <main className="mx-auto max-w-5xl space-y-24 px-6 py-14 sm:py-20">
-          {/* HERO SECTION */}
-          <section
-            id="about"
-            className="grid items-center gap-12 lg:grid-cols-12"
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="rounded-full border border-rose-300/25 px-3 py-1 text-xs font-medium text-rose-100 sm:hidden"
+            aria-label="Toggle menu"
           >
-            <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-rose-500/10 px-3.5 py-1 text-xs font-medium text-rose-300">
-                <Sparkles className="h-3.5 w-3.5" />
-                Open to Learn & Collaborate
-              </div>
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
 
-              <div className="space-y-2">
-                <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-                  Hi, I&apos;m Alisya Putri
-                </h1>
-                <div className="h-10 text-2xl font-bold text-rose-400 sm:text-3xl">
-                  <span>{displayedRole}</span>
-                  <span className="ml-0.5 inline-block h-7 w-0.5 animate-pulse bg-rose-400 align-middle" />
-                </div>
-              </div>
+        {menuOpen && (
+          <nav className="mx-auto mt-2 flex max-w-5xl flex-col gap-2 rounded-2xl border border-rose-200/20 bg-[#14080e]/95 p-4 backdrop-blur-md sm:hidden">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-rose-100 transition hover:bg-rose-500/15"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#contact"
+              onClick={() => setMenuOpen(false)}
+              className="mt-1 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 px-4 py-2 text-center text-sm font-semibold text-white"
+            >
+              Contact
+            </a>
+          </nav>
+        )}
+      </header>
 
-              <p className="max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Mahasiswa D3 Teknik Informatika di Politeknik Negeri Indramayu
-                yang sehari-hari belajar pemrograman Python, pengembangan web,
-                dan desain antarmuka aplikasi.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/30 transition hover:bg-rose-500"
-                >
-                  Lihat Proyek
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-
-                <a
-                  href="https://github.com/alisya-putri"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-[#15070d]/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-400 hover:text-white"
-                >
-                  <Github className="h-4 w-4 text-rose-400" />
-                  GitHub
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/alisya-putri-05b70b319"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-[#15070d]/80 px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-400 hover:text-white"
-                >
-                  <Linkedin className="h-4 w-4 text-rose-400" />
-                  LinkedIn
-                </a>
-              </div>
+      <main className="relative z-10 mx-auto max-w-5xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36">
+        <section
+          id="about"
+          className="grid items-center gap-10 pb-20 md:grid-cols-12 md:gap-8 md:pb-28"
+        >
+          <div className="md:col-span-7">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-rose-300/25 bg-rose-500/10 px-3.5 py-1.5 text-xs font-medium text-rose-200">
+              <span className="h-2 w-2 rounded-full bg-rose-400" />
+              {"Politeknik Negeri Indramayu • Informatics Engineering"}
             </div>
 
-            <div className="lg:col-span-5">
-              <InteractiveIdCard />
+            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              {"Hi, I'm "}
+              <span className="bg-gradient-to-r from-rose-400 via-pink-300 to-rose-200 bg-clip-text text-transparent">
+                Alisya Putri
+              </span>
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-rose-100/80 sm:text-base">
+              First-year D3 Informatics Engineering student building web
+              interfaces, Python tools, and UI/UX prototypes while aiming for a
+              future career as an AI Engineer. Transitioned from a social
+              sciences track at SMAN 3 Subang into software, networking, and
+              creative digital projects.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/30 transition hover:brightness-110"
+              >
+                View Projects
+                <ArrowUpRightIcon />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/alisya-putri-05b70b319"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-rose-300/30 bg-white/5 px-5 py-2.5 text-sm font-semibold text-rose-100 backdrop-blur-sm transition hover:border-rose-300/60 hover:bg-rose-500/15"
+              >
+                <LinkedInIcon />
+                LinkedIn
+              </a>
             </div>
-          </section>
+          </div>
 
-          {/* TECH STACK & SKILLS + LANGUAGE BARS */}
-          <section id="skills" className="space-y-8">
-            <div className="space-y-1.5">
-              <h2 className="text-2xl font-bold text-white">
-                Tech Stack & Skills
-              </h2>
-              <p className="text-sm text-zinc-400">
-                Tools dan bahasa pemrograman yang kupakai ngerjain proyek.
-              </p>
-            </div>
+          <div className="md:col-span-5">
+            <IdCard />
+          </div>
+        </section>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {SKILLS.map((skill) => {
-                const Icon = skill.icon;
-                return (
-                  <div
-                    key={skill.title}
-                    className="rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a0810]/85 to-[#0d0408]/85 p-5 backdrop-blur-sm transition hover:border-rose-500/40"
-                  >
-                    <div className="mb-3 inline-flex rounded-xl bg-rose-500/15 p-2.5 text-rose-400">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="text-base font-bold text-white">
-                      {skill.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                      {skill.desc}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {skill.items.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-lg border border-rose-500/20 bg-rose-950/30 px-2.5 py-1 text-[11px] font-medium text-rose-200"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+        <section id="skills" className="scroll-mt-24 py-12">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
+              Tech Stack
+            </p>
+            <h2 className="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">
+              Skills & Tools
+            </h2>
+          </div>
 
-            {/* Bar Kemampuan Bahasa (Hijau) */}
-            <div className="rounded-3xl border border-rose-500/15 bg-[#13050b]/85 p-6 backdrop-blur-sm">
-              <h3 className="mb-4 text-base font-bold text-white">
-                Kemampuan Bahasa
-              </h3>
-              <div className="grid gap-6 sm:grid-cols-2">
-                {LANGUAGES.map((lang) => (
-                  <div key={lang.name} className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-zinc-200">
-                        {lang.name}
-                      </span>
-                      <span className="font-medium text-emerald-400">
-                        {lang.level} ({lang.percent}%)
-                      </span>
-                    </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-zinc-800/90">
-                      <div
-                        style={{ width: `${lang.percent}%` }}
-                        className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* EDUCATION & ORGANIZATIONS */}
-          <section id="journey" className="space-y-6">
-            <div className="space-y-1.5">
-              <h2 className="text-2xl font-bold text-white">
-                Education & Organizations
-              </h2>
-              <p className="text-sm text-zinc-400">
-                Riwayat pendidikan dan komunitas teknologi yang saya ikuti saat
-                ini.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              {/* Kartu Pendidikan */}
-              <div className="h-full rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/85 to-[#0d0408]/85 p-6 backdrop-blur-sm">
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="rounded-xl bg-rose-500/15 p-2.5 text-rose-400">
-                    <GraduationCap className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white">
-                    Riwayat Pendidikan
-                  </h3>
-                </div>
-
-                <div className="space-y-4">
-                  {EDUCATION.map((edu) => (
-                    <div
-                      key={edu.school}
-                      className="space-y-1.5 rounded-2xl border border-rose-500/10 bg-[#0b0407]/80 p-4 transition hover:border-rose-500/30"
+          <div className="grid gap-5 md:grid-cols-3">
+            {SKILL_GROUPS.map((group) => (
+              <div
+                key={group.title}
+                className="rounded-3xl border border-rose-200/15 bg-[#16080f]/80 p-6 backdrop-blur-md transition hover:border-rose-400/40"
+              >
+                <h3 className="font-display text-lg font-bold text-white">
+                  {group.title}
+                </h3>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full border border-rose-300/20 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-100"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="text-sm font-bold text-white">
-                          {edu.school}
-                        </h4>
-                        <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-medium text-rose-300">
-                          {edu.period}
-                        </span>
-                      </div>
-                      <p className="text-xs font-medium text-rose-300/90">
-                        {edu.major}
-                      </p>
-                      <p className="text-xs leading-relaxed text-zinc-400">
-                        {edu.detail}
-                      </p>
-                    </div>
+                      {skill}
+                    </span>
                   ))}
                 </div>
               </div>
+            ))}
+          </div>
+        </section>
 
-              {/* Kartu Organisasi & Komunitas */}
-              <div className="h-full rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a090f]/85 to-[#0d0408]/85 p-6 backdrop-blur-sm">
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="rounded-xl bg-rose-500/15 p-2.5 text-rose-400">
-                    <Users className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white">
-                    Organisasi & Komunitas
-                  </h3>
-                </div>
+        <section id="journey" className="scroll-mt-24 py-16">
+          <div className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
+              Background
+            </p>
+            <h2 className="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">
+              Journey & Credentials
+            </h2>
+          </div>
 
-                <div className="space-y-4">
-                  {ORGANIZATIONS.map((org) => (
-                    <div
-                      key={org.name}
-                      className="space-y-1.5 rounded-2xl border border-rose-500/10 bg-[#0b0407]/80 p-4 transition hover:border-rose-500/30"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="text-sm font-bold text-white">
-                          {org.name}
-                        </h4>
-                        <span className="rounded-full bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-medium text-rose-300">
-                          {org.period}
-                        </span>
-                      </div>
-                      <p className="text-xs font-medium text-rose-300/90">
-                        {org.role}
-                      </p>
-                      <p className="text-xs leading-relaxed text-zinc-400">
-                        {org.detail}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* FEATURED PROJECTS */}
-          <section id="projects" className="space-y-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="space-y-1.5">
-                <h2 className="text-2xl font-bold text-white">
-                  Featured Projects
-                </h2>
-                <p className="text-sm text-zinc-400">
-                  Kumpulan proyek pemrograman, UI/UX, dan web yang pernah
-                  kubangun.
+          <div className="space-y-4 border-l border-rose-400/25 pl-5 sm:pl-7">
+            {JOURNEY.map((entry) => (
+              <div
+                key={`${entry.title}-${entry.org}`}
+                className="relative rounded-2xl border border-rose-200/15 bg-[#16080f]/75 p-5 backdrop-blur-md transition hover:border-rose-400/35"
+              >
+                <span
+                  className="absolute -left-[27px] top-6 h-3 w-3 rounded-full border-2 border-[#0c0609] bg-rose-400 sm:-left-[35px]"
+                  aria-hidden="true"
+                />
+                <p className="text-xs font-semibold text-rose-300">
+                  {entry.period}
+                </p>
+                <h3 className="mt-1 font-display text-lg font-bold text-white">
+                  {entry.title}
+                </h3>
+                <p className="text-sm font-medium text-rose-200/80">
+                  {entry.org}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-rose-100/75">
+                  {entry.detail}
                 </p>
               </div>
+            ))}
+          </div>
+        </section>
 
-              {/* Filter Kategori Proyek */}
-              <div className="flex flex-wrap gap-2">
-                {['All', 'Python', 'Web', 'UI/UX'].map((category) => (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => setActiveFilter(category)}
-                    className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-                      activeFilter === category
-                        ? 'bg-rose-600 text-white shadow-md shadow-rose-600/30'
-                        : 'border border-rose-500/20 bg-[#14060c]/80 text-zinc-300 hover:border-rose-400/50 hover:text-white'
-                    }`}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
+        <section id="projects" className="scroll-mt-24 py-12">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
+                Selected Work
+              </p>
+              <h2 className="mt-1 font-display text-3xl font-bold text-white sm:text-4xl">
+                Projects
+              </h2>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {filteredProjects.map((project) => (
-                <a
-                  key={project.title}
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex flex-col justify-between rounded-3xl border border-rose-500/15 bg-gradient-to-b from-[#1a0810]/85 to-[#0c0307]/90 p-5 backdrop-blur-sm transition hover:-translate-y-1 hover:border-rose-500/45"
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    activeCategory === category
+                      ? "bg-rose-600 text-white shadow-md shadow-rose-600/30"
+                      : "border border-rose-300/20 bg-white/5 text-rose-100/80 hover:border-rose-300/45"
+                  }`}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-[11px] font-medium text-rose-300">
-                        {project.badge}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-rose-400" />
-                    </div>
-
-                    <h3 className="text-base font-bold text-white group-hover:text-rose-300">
-                      {project.title}
-                    </h3>
-
-                    <p className="text-xs leading-relaxed text-zinc-400">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-rose-500/10 pt-3">
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md bg-white/5 px-2 py-0.5 text-[11px] text-zinc-300"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </a>
+                  {category}
+                </button>
               ))}
             </div>
-          </section>
+          </div>
 
-          {/* CONTACT SECTION */}
-          <section id="contact">
-            <div className="rounded-3xl border border-rose-500/20 bg-gradient-to-br from-[#1f0a13]/90 via-[#13050b]/90 to-[#0b0306]/90 p-8 text-center backdrop-blur-md sm:p-10">
-              <div className="mx-auto max-w-xl space-y-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/25 bg-rose-500/10 px-3 py-1 text-xs font-medium text-rose-300">
-                  <MapPin className="h-3.5 w-3.5" />
-                  Indramayu / Subang, Indonesia
-                </span>
-
-                <h2 className="text-2xl font-bold text-white sm:text-3xl">
-                  Let&apos;s Connect!
-                </h2>
-
-                <p className="text-sm leading-relaxed text-zinc-300">
-                  Tertarik diskusi soal proyek pemrograman, UI/UX, atau
-                  kolaborasi belajar bareng? Jangan ragu buat hubungi saya.
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                  <a
-                    href="mailto:alisyaputrihaquent@gmail.com"
-                    className="inline-flex items-center gap-2 rounded-full bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/30 transition hover:bg-rose-500"
-                  >
-                    <Mail className="h-4 w-4" />
-                    alisyaputrihaquent@gmail.com
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 rounded-full border border-rose-500/25 bg-[#15070d] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-rose-400 hover:text-white"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4 text-emerald-400" />
-                        Tersalin
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4 text-rose-400" />
-                        Salin Email
-                      </>
-                    )}
-                  </button>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {visibleProjects.map((project) => (
+              <article
+                key={project.title}
+                className="flex flex-col justify-between rounded-3xl border border-rose-200/15 bg-gradient-to-b from-[#1e0b14]/85 to-[#12070c]/90 p-6 backdrop-blur-md transition duration-200 hover:-translate-y-1 hover:border-rose-400/45 hover:shadow-xl hover:shadow-rose-950/50"
+              >
+                <div>
+                  <span className="inline-block rounded-full border border-rose-300/25 bg-rose-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-rose-200">
+                    {project.category}
+                  </span>
+                  <h3 className="mt-3 font-display text-xl font-bold text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-rose-100/75">
+                    {project.summary}
+                  </p>
                 </div>
-              </div>
-            </div>
-          </section>
-        </main>
 
-        {/* FOOTER */}
-        <footer className="border-t border-rose-500/10 py-6 text-center text-xs text-zinc-500">
-          © 2026 Alisya Putri • Built with React, Tailwind CSS & Vercel
-        </footer>
-      </div>
+                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-rose-200/10 pt-4">
+                  {project.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md bg-white/5 px-2.5 py-1 text-[11px] font-medium text-rose-200/90"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="scroll-mt-24 pt-16">
+          <div className="rounded-3xl border border-rose-300/25 bg-gradient-to-r from-[#260d18]/90 via-[#1b0912]/90 to-[#260d18]/90 p-8 text-center backdrop-blur-md sm:p-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose-400">
+              Get In Touch
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+              {"Let's connect and build something great"}
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-rose-100/80 sm:text-base">
+              Open to student collaborations, UI/UX prototyping, web projects,
+              and learning opportunities around software engineering and AI.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <a
+                href="https://www.linkedin.com/in/alisya-putri-05b70b319"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-rose-600 to-pink-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-600/35 transition hover:brightness-110"
+              >
+                <LinkedInIcon />
+                Connect on LinkedIn
+                <ArrowUpRightIcon />
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="relative z-10 border-t border-rose-200/10 py-6 text-center text-xs text-rose-200/60">
+        {"© 2026 Alisya Putri • Built with React, Vite & Tailwind CSS"}
+      </footer>
     </div>
   );
 }
