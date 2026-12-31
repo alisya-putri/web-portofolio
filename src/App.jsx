@@ -17,7 +17,7 @@ const SKILL_GROUPS = [
   {
     title: "Office & Documentation",
     description:
-      "Accurate records, clean formatting, and structured reporting for day-to-day digital workflows.",
+      "Accurate records, clean formatting, and structured reporting for daily digital workflows.",
     items: [
       "Microsoft Excel",
       "Microsoft Word",
@@ -43,35 +43,35 @@ const SKILL_GROUPS = [
       "Ubuntu Linux",
       "Computer Networking",
       "Google Colab",
-      "Dev-C++",
+      "Dev C++",
     ],
   },
 ];
 
 const JOURNEY = [
   {
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 to Present",
     title: "D3 Informatics Engineering",
     org: "Politeknik Negeri Indramayu",
     detail:
-      "Developing practical skills in programming fundamentals, computer networking, human-computer interaction, and web technologies.",
+      "Developing practical skills in programming fundamentals, computer networking, user interaction, and web technologies.",
   },
   {
-    period: "Nov 2026 – Present",
+    period: "Nov 2026 to Present",
     title: "Community Member",
     org: "GDG on Campus IPB & GDG Bogor",
     detail:
-      "Participating in virtual Study Jam sessions covering AI-assisted software development and clear project communication.",
+      "Participating in virtual Study Jam sessions covering AI tools for software development and clear project communication.",
   },
   {
-    period: "Sep – Oct 2026",
+    period: "Sep to Oct 2026",
     title: "CCNA: Introduction to Networks & IT Essentials",
     org: "Cisco Networking Academy",
     detail:
       "Completed foundational training in network fundamentals, hardware assembly, operating systems, and systematic troubleshooting.",
   },
   {
-    period: "2024 – 2026",
+    period: "2024 to 2026",
     title: "Google AI Fundamentals & Communication",
     org: "Coursera",
     detail:
@@ -92,21 +92,27 @@ const PROJECTS = [
     category: "Web App",
     stack: ["HTML", "CSS", "JavaScript", "ibisPaint"],
     summary:
-      "Personal habit and journal web app with custom artwork, automatic time-of-day themes, framed photo entries, and streak tracking.",
+      "Personal habit and journal web app with custom artwork, dynamic themes that shift throughout the day, framed photo entries, and streak tracking.",
+    repoUrl: "https://github.com/alisya-putri/youngvest",
+    repoLabel: "View on GitHub",
   },
   {
     title: "Cozy Gadget Fixer",
     category: "Web App",
     stack: ["HTML", "CSS", "JavaScript"],
     summary:
-      "Browser-based pixel-art simulation focused on guided hardware diagnostics and repair workflows for routers, cables, and mobile devices.",
+      "Retro pixel art browser game simulating a repair workbench for routers, cables, and mobile devices with guided diagnostics.",
+    repoUrl: "https://github.com/alisya-putri/cozy-gadget-fixer",
+    repoLabel: "View on GitHub",
   },
   {
-    title: "Real-Time Hand Gesture Recognition",
+    title: "Hand Gesture Recognition",
     category: "Python & AI",
     stack: ["Python", "OpenCV", "MediaPipe"],
     summary:
       "Computer vision application enabling live webcam hand tracking and gesture detection, built for an interactive campus event.",
+    repoUrl: "https://github.com/alisya-putri/hand-gesture-trend-blur",
+    repoLabel: "View on GitHub",
   },
   {
     title: "Campus Canteen Mobile Prototype",
@@ -114,20 +120,26 @@ const PROJECTS = [
     stack: ["Figma", "Prototyping", "Mobile UI"],
     summary:
       "Interactive mobile interface prototype streamlining menu discovery, order customization, and checkout flow.",
+    repoUrl: "https://github.com/alisya-putri/uiux-kantin-kampus",
+    repoLabel: "View on GitHub",
   },
   {
     title: "Bus Ticket Management System",
     category: "Python & AI",
     stack: ["Python", "File I/O", "Reporting"],
     summary:
-      "File-backed CLI system featuring seat-map rendering, CRUD record operations, search filters, input validation, and structured summaries.",
+      "Console application using local file storage for seat map rendering, CRUD record operations, search filters, input validation, and structured summaries.",
+    repoUrl: "https://github.com/alisya-putri/aplikasi-tiket-bus-antarkota",
+    repoLabel: "View on GitHub",
   },
   {
     title: "Student Record Management CLI",
     category: "Python & AI",
     stack: ["Python", "Validation", "Formatted Tables"],
     summary:
-      "Modular command-line tool designed for consistent record keeping, automated ID validation, and readable tabular output.",
+      "Modular terminal tool built for consistent record keeping, automated ID validation, and readable tabular output.",
+    repoUrl: "https://github.com/alisya-putri?tab=repositories",
+    repoLabel: "Browse GitHub",
   },
 ];
 
@@ -500,9 +512,9 @@ export default function App() {
             </p>
 
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Detail-oriented D3 Informatics Engineering student at Politeknik
-              Negeri Indramayu. I build responsive web interfaces, UI/UX
-              prototypes, and practical Python scripts, alongside accurate
+              D3 Informatics Engineering student at Politeknik Negeri Indramayu
+              with a careful eye for detail. I build responsive web interfaces,
+              UI/UX prototypes, and practical Python scripts, alongside accurate
               spreadsheet and document preparation using Microsoft Excel and
               Word.
             </p>
@@ -662,15 +674,28 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-zinc-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="mt-5 border-t border-white/10 pt-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-zinc-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-rose-300/25 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-100 transition hover:border-rose-400/60 hover:bg-rose-500/20 hover:text-white"
+                  >
+                    <GitHubIcon />
+                    {project.repoLabel}
+                    <ArrowUpRightIcon />
+                  </a>
                 </div>
               </article>
             ))}
@@ -716,7 +741,17 @@ export default function App() {
       </main>
 
       <footer className="relative z-10 border-t border-white/10 py-6 text-center text-xs text-zinc-400">
-        {"© 2026 Alisya Putri • Web Development, UI/UX & Digital Documentation"}
+        <span>
+          {"© 2026 Alisya Putri • Web Development, UI/UX & Digital Documentation • "}
+        </span>
+        <a
+          href="https://github.com/alisya-putri/web-portofolio"
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-rose-300 transition hover:text-rose-200"
+        >
+          Portfolio Source on GitHub
+        </a>
       </footer>
     </div>
   );
