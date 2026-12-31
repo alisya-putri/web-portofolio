@@ -336,9 +336,11 @@ function ProfileCard() {
         </div>
 
         <div className="mb-5 flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-rose-300/25 bg-gradient-to-br from-rose-700 to-rose-900 font-display text-xl font-bold text-white shadow-lg shadow-rose-950/60">
-            AP
-          </div>
+          <img
+            src="/profil.jpeg"
+            alt="Alisya Putri"
+            className="h-16 w-16 shrink-0 rounded-2xl border border-rose-300/25 object-cover object-center shadow-lg shadow-rose-950/60"
+          />
           <div>
             <h2 className="font-display text-lg font-bold text-white">
               Alisya Putri
